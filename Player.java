@@ -31,9 +31,13 @@ public class Player {
      * translates damage into Percent of hpMax,
      * removes that much from hpPercent
      */
-    void addHp(int damage) {
+    void takeDamage(int damage) {
         double damagePercent = (damage * 100.0) / hpMax;
-        hpPercent += (Math.round(damagePercent));
+        hpPercent -= (Math.round(damagePercent));
+    }
+
+    void takeHealing(int healing){
+        takeDamage(-healing);
     }
 
     /** prints out all/most character stats */
