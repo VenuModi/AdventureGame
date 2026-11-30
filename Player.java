@@ -4,6 +4,8 @@ public class Player {
 
     String name; // name of character
 
+    boolean alive;
+
     int lvl; // what level the character is at
     int xp; // how many % close the character is to leveling up
 
@@ -16,7 +18,34 @@ public class Player {
     int hpPercent; // how many % remain
     int hpMax; // maximum possible hp
 
+    // combat mainly
+
+    int strength;
+
+    long block;
+
     /** Creates player instance */
+    Player(String name) {
+        this.name = name;
+
+        alive = true;
+
+        lvl = 0;
+        xp = 0;
+
+        mind = 0;
+
+        body = 0;
+        hpPercent = 100;
+        hpMax = 100;
+
+        spirit = 0;
+
+        strength = 10;
+        block = 0;
+    }
+
+    /** alternative version where it asks for a name */
     Player() {
         name = System.console().readLine("name: "); // the player writes the name they want into the console
 
@@ -47,6 +76,7 @@ public class Player {
     /** Triggers the level up screen */
     void lvlUp() {
 
+        System.out.println();
         System.out.print("LEVEL UP! from level " + lvl);
         lvl += 1;
         System.out.println(" to level " + lvl);
@@ -61,9 +91,11 @@ public class Player {
                 2. body
                 3. spirit (luck)
                 """;
-        int[] range = { 1, 3 };
+        int minOption = 1;
+        int maxOption = 3;
 
-        int choice = ConsoleInput.numberInput(range[0], range[1], options);
+        int choice = ConsoleInput.numberInput(minOption, maxOption, options);
+        System.out.println();
 
         if (choice == 1) {
             boostMind(1);
@@ -86,6 +118,8 @@ public class Player {
     void boostBody(int boost) { // boost all body stats
         body += 1;
         hpMax *= (1 + (boost / 10.0));
+
+        strength *= (1 + (boost / 10.0));
     }
 
     void boostSpirit(int boost) { // boost all luck stats
@@ -96,18 +130,57 @@ public class Player {
      * translates damage into Percent of hpMax,
      * removes that much from hpPercent
      */
-    void addDamage(int addedDamage) {
-        double damagePercent = (addedDamage * 100.0) / hpMax;
+    void takeDamage(long takenDamage) {
+        double damagePercent = (takenDamage * 100.0) / hpMax;
         hpPercent -= (Math.round(damagePercent));
 
         if (hpPercent <= 0) {
+            System.out.println(name + " IS DEAD! ");
             // NOTE: 'you lose screen' goes here when it is finished
         }
     }
 
-    /** ( inverted addDamage() ) */
+    /** calculates how much damage the attack is gonna do to the selected target */
+    void attack(Player target) {
+
+        long damage = strengthCheck();
+
+        if (target.block < damage) { // only take any damage if the damage is bigger than block
+            target.takeDamage(damage - target.block);
+        }
+
+        System.out.println(this.name + " attacks " + target.name + " for " + damage + " damage ");
+
+        if (target.block > 0) { // if there is any block
+            System.out.println(target.name + " blocks " + target.block); // print out how much block there is
+
+            if (damage >= target.block / 2) { // if damage is at least half of block, block is halved
+                System.out.print(target.name + "'s block is weakened from " + target.block);
+                target.block = Math.round(target.block / 2);
+                System.out.println(" to " + target.block);
+            }
+
+        }
+
+    }
+
+    /** returns a value from 0% -> 200% of strength */
+    long strengthCheck() {
+
+        long variance = Math.round((Math.random() - Math.random()) * 10) * 10; // variance is how many percent ( in
+                                                                               // steps of 10% at a time ) more/less of
+                                                                               // strength that result is gonna be
+
+        long result = Math.round(strength * ((100 + variance) / 100.0)); // result is randomly selected on a scale of 0%
+                                                                         // -> 200% of strength
+
+        return result;
+
+    }
+
+    /** ( inverted takeDamage() ) */
     void addHealing(int addedHealing) {
-        addDamage(-addedHealing);
+        takeDamage(-addedHealing);
     }
 
     /** returns the hp left as a number. */
@@ -124,7 +197,7 @@ public class Player {
     /** prints out character level & xp */
     void showProgress() {
         System.out.println("Level: " + lvl);
-        System.out.println("xp: " + xp + "/100");
+        System.out.println("xp: " + xp + "/" + xpPerLvl);
         // System.out.println("[" + "#".repeat(xp) + "-".repeat(100 - xp) + "]" );
     }
 
