@@ -24,6 +24,8 @@ public class ConsoleInput {
                 prompt = "(type only the number of the thing you're trying to select): ";
             }
 
+            System.out.println();
+
         }
 
         return choice; // send back the acceptable response from the user

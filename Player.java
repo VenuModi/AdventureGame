@@ -9,6 +9,10 @@ public class Player {
 
     int xpPerLvl = 100; // how much xp is required to go up one level
 
+    int mind;
+    int body;
+    int spirit;
+
     int hpPercent; // how many % remain
     int hpMax; // maximum possible hp
 
@@ -19,8 +23,13 @@ public class Player {
         lvl = 0;
         xp = 0;
 
+        mind = 0;
+
+        body = 0;
         hpPercent = 100;
         hpMax = 100;
+
+        spirit = 0;
     }
 
     /** adds 'addedXp' amount of xp to the character */
@@ -35,12 +44,16 @@ public class Player {
 
     }
 
-    /** TODO: ADD METHOD DESCRIPTION HERE */
+    /** Triggers the level up screen */
     void lvlUp() {
+
+        System.out.print("LEVEL UP! from level " + lvl);
         lvl += 1;
+        System.out.println(" to level " + lvl);
 
         System.out.println();
-        System.out.println("LEVEL UP!");
+        showParentStats();
+        System.out.println();
 
         String options = """
                 what would you like to boost?
@@ -52,6 +65,31 @@ public class Player {
 
         int choice = ConsoleInput.numberInput(range[0], range[1], options);
 
+        if (choice == 1) {
+            boostMind(1);
+        }
+
+        if (choice == 2) {
+            boostBody(1);
+        }
+
+        if (choice == 3) {
+            boostSpirit(1);
+        }
+
+    }
+
+    void boostMind(int boost) { // bost all mind stats
+        mind += 1;
+    }
+
+    void boostBody(int boost) { // boost all body stats
+        body += 1;
+        hpMax *= (1 + (boost / 10.0));
+    }
+
+    void boostSpirit(int boost) { // boost all luck stats
+        spirit += 1;
     }
 
     /**
@@ -61,6 +99,10 @@ public class Player {
     void addDamage(int addedDamage) {
         double damagePercent = (addedDamage * 100.0) / hpMax;
         hpPercent -= (Math.round(damagePercent));
+
+        if (hpPercent <= 0) {
+            // NOTE: 'you lose screen' goes here when it is finished
+        }
     }
 
     /** ( inverted addDamage() ) */
@@ -86,6 +128,13 @@ public class Player {
         // System.out.println("[" + "#".repeat(xp) + "-".repeat(100 - xp) + "]" );
     }
 
+    /** prints out the amount of time each category has been boosted already */
+    void showParentStats() {
+        System.out.println("mind: " + mind);
+        System.out.println("body: " + body);
+        System.out.println("spirit (luck): " + spirit);
+    }
+
     /** prints out character hp */
     void showHp() {
         System.out.println("hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
@@ -93,11 +142,9 @@ public class Player {
 
     /** prints out character stats */
     void showAll() {
-        System.out.println();
         showName();
         showProgress();
         showHp();
-        System.out.println();
 
     }
 
