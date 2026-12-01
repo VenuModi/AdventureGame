@@ -21,6 +21,8 @@ public class Combat {
 
                 player.block = 0; // resets the players block at the start of their turn
 
+                System.out.println(player.name + "'s turn");
+
                 for (int i = 1; i <= 3; i++) { // you get 3 actions per turn
 
                     System.out.println();
@@ -29,12 +31,9 @@ public class Combat {
                             "action " + i + "/" + roundsPerTurn + " (per turn) " + options);
 
                     if (choice == 1) {
-
                         System.out.println();
                         player.attack(goblin);
-                        System.out.print(goblin.name + "'s ");
                         goblin.showHp();
-
                     }
 
                     if (choice == 2) {
@@ -43,10 +42,17 @@ public class Combat {
                         System.out.println(player.name + "'s block: " + player.block);
                     }
 
-                    
                 }
                 System.out.println();
-                System.console().readLine(player.name + "'s turn is over, press ENTER to continue: "); // lets the player read their final turn before starting the next's
+                System.console().readLine(player.name + "'s turn is over, press ENTER to continue: "); // lets the
+                                                                                                       // player read
+                                                                                                       // their final
+                                                                                                       // turn before
+                                                                                                       // starting the
+                                                                                                       // next's
+                System.out.println();
+                System.out.println();
+                System.out.println();
             }
 
             else {
@@ -55,16 +61,26 @@ public class Combat {
 
             if (goblin.alive) {
 
-                for (int i = 1; i <= 3; i++) { // the goblin is to dumb to block, and will use all 3 of its actions to attack.
+                System.out.println(goblin.name + "'s turn");
+
+                for (int i = 1; i <= 3; i++) { // the goblin is to dumb to block, and will use all 3 of its actions to
+                                               // attack.
 
                     System.out.println();
                     goblin.attack(player);
-                    System.out.print(player.name + "'s ");
                     player.showHp();
                 }
 
                 System.out.println();
-                System.console().readLine(goblin.name + "'s turn is over, press ENTER to continue: "); // lets the player read the goblin's actions before starting their turn
+                System.console().readLine(goblin.name + "'s turn is over, press ENTER to continue: "); // lets the
+                                                                                                       // player read
+                                                                                                       // the goblin's
+                                                                                                       // actions before
+                                                                                                       // starting their
+                                                                                                       // turn
+                System.out.println();
+                System.out.println();
+                System.out.println();
 
             } else {
                 // you win room screen here

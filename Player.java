@@ -117,6 +117,7 @@ public class Player {
 
     void boostBody(int boost) { // boost all body stats
         body += 1;
+
         hpMax *= (1 + (boost / 10.0));
 
         strength *= (1 + (boost / 10.0));
@@ -144,23 +145,32 @@ public class Player {
     void attack(Player target) {
 
         long damage = strengthCheck();
-
-        if (target.block < damage) { // only take any damage if the damage is bigger than block
-            target.takeDamage(damage - target.block);
+        long hurt = damage - target.block;
+        if (hurt < 0) {
+            hurt = 0;
         }
+        target.takeDamage(hurt);
 
+        System.out.println();
         System.out.println(this.name + " attacks " + target.name + " for " + damage + " damage ");
+        System.out.println();
 
         if (target.block > 0) { // if there is any block
-            System.out.println(target.name + " blocks " + target.block); // print out how much block there is
-
+            System.out.println(target.name + " blocks " + target.block ); // print out how much block there is
+            
             if (damage >= target.block / 2) { // if damage is at least half of block, block is halved
                 System.out.print(target.name + "'s block is weakened from " + target.block);
                 target.block = Math.round(target.block / 2);
                 System.out.println(" to " + target.block);
             }
 
+            System.out.println();
+            
         }
+        
+            System.out.println(target.name + " takes " + hurt + " damage ");
+        
+
 
     }
 
@@ -210,7 +220,7 @@ public class Player {
 
     /** prints out character hp */
     void showHp() {
-        System.out.println("hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
+        System.out.println(name + "'s hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
     }
 
     /** prints out character stats */
