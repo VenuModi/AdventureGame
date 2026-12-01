@@ -7,7 +7,7 @@ public class Player {
     private int health;
     private int maxHealth;
     private int level;
-    private int experience;
+    private int xp;
 
     // Store collected keys without duplicates
     private HashSet<KeyType> collectedKeys;
@@ -22,7 +22,7 @@ public class Player {
         health = 100;
         maxHealth = 100;
         level = 1;
-        experience = 0;
+        xp = 0;
 
         // Create an empty set for collected keys
         collectedKeys = new HashSet<>();
@@ -82,15 +82,16 @@ public class Player {
     }
 
     // Add experience points to the player
-    public void gainExperience(int points) {
+    public void gainXP(int points) {
+    xp += points;
 
-        experience += points;
 
         // Check if the player has enough XP to level up
-        while (experience >= level * 100) {
-            levelUp();
-        }
+        while (xp >= level * 100) {
+        levelUp();
     }
+    }
+
 
     // Increase the player's level and health
     private void levelUp() {
@@ -117,7 +118,7 @@ public class Player {
         System.out.println("Name: " + name);
         System.out.println("Health: " + health + "/" + maxHealth);
         System.out.println("Level: " + level);
-        System.out.println("Experience: " + experience + " XP");
+        System.out.println("XP: " + xp);
         System.out.println("Keys collected: " + getKeyCount() + "/4");
     }
 }
