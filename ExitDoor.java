@@ -5,7 +5,6 @@ public class ExitDoor {
     // It returns true if the player can escape, otherwise false.
     public boolean tryOpen(Player player) {
 
-        // Display the exit door heading.
         System.out.println("\n===== EXIT DOOR =====");
 
         // Assume that the player has collected all four keys.
