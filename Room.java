@@ -6,7 +6,7 @@ public class Room {
 
     KeyType keyType; // type of key belongs to which room, the keytype is updated based on the room selection
 
-    boolean isCompleted;  // we have requirement if player chooses room which her already been , we can check whether the room is completed or not before allowing  player enter the room
+    boolean isRoomCompleted;  // we have requirement if player chooses room which her already been , we can check whether the room is completed or not before allowing  player enter the room
 
     /*Creating a Challenge object reference, so that we can identify which challenge belongs to the room. 
     Since the puzzlechalleneg and goblinchallenge are implementing the "Challenge" interface, 
@@ -23,7 +23,7 @@ public class Room {
         this.roomName = roomName;
         this.keyType = keyType;
         this.challenge = challenge;
-        this.isCompleted = false;
+        this.isRoomCompleted = false;
         this.challengeDescription = challengeDescription;  // When we create an object for room type in Game.java(say: library) then we need to pass the constructor parameters , with the challenge description.
     }
 
@@ -31,21 +31,27 @@ public class Room {
     public void enterTheRoom(Player player, Scanner scanner){ 
 
         //I am checking whether has already completed the room before allowing the player to enter
-        if (this.isCompleted){
+        if (this.isRoomCompleted){
         
          System.out.println("You have already completed the room : "+ this.roomName);
 
         }else{
             System.out.println("You have entered : "+ this.roomName);
-            System.out.println("Your challeneg is : "  + this.challengeDescription);
+            System.out.println("Your challenge is : "  + this.challengeDescription);
 
         
             //start the challenge
-            challenge.startChallenge(player);
+            challenge.startChallenge(player, scanner);
             //checking whether the challenge is completed 
             if (challenge.isChallengeCompleted()){
-                this.isCompleted=true;
+                this.isRoomCompleted=true;
                 System.out.println("Great, you have completed the " + this.roomName + "room");
+                if (player.collectKey(keyType)) {
+
+                System.out.println("You found the " + keyType + " key!! + 100XP");
+
+                    // neeed to add a logic to increase the level and experience based on sixten code update
+            }
             }
             
             

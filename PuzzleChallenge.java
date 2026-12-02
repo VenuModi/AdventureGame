@@ -8,6 +8,7 @@ public class PuzzleChallenge implements Challenge {
 	private String question;
 	private String correctAnswer;
 	private boolean puzzleCompleted =false; // this variable is to check whether the player has completed each puzzle
+	private boolean wantsToReturnToHall = false;
 	
     
 
@@ -23,31 +24,33 @@ public class PuzzleChallenge implements Challenge {
 	public void startChallenge(Player player, Scanner scanner) {
  
 		
-		while (!puzzleCompleted && player.getPlayerHealth() > 0) {
+		while (!puzzleCompleted && player.getHp() > 0) {
 			// Puzzle challenge logic can be added here.
 		System.out.println("Your puzzle challenge question: " + question);
 
 		//Asking the player to enter the answer
 		System.out.println("Enter the answer the above question");
-		String playersAnswer = scanner.nextLine();
+		String playersAnswer = scanner.nextLine().trim();
 
 		//checking if the playersanswer matches with the correctanswer we have created during puzzlechallenge object creation in Game.java
 		if(playersAnswer.equalsIgnoreCase(correctAnswer)){
 		
 			System.out.println("Your answer is correct");
+			
 			puzzleCompleted = true;
+			wantsToReturnToHall = true;
 		}
 		else{
 			
 			System.out.println("Your answer is incorrect");
 			//decreasing the health of the player 
-			player.decreaseHealthForWrongAnswer(20);
-			System.out.println("Your current health is : "+ player.getPlayerHealth());
+			player.takeDamage(10);
+			System.out.println("Your current health is : "+ player.getHp());
 			
 
 			}
 		}
-		if (player.getPlayerHealth() <= 0) {
+		if (player.getHp() <= 0) {
     	System.out.println("Your health is less than 0 ");
 		}
 		scanner.close();
@@ -63,7 +66,7 @@ public class PuzzleChallenge implements Challenge {
 	@Override 
 	public  boolean wantsToReturn()
 	{
-		return true;
+		return wantsToReturnToHall;
 		
 	}
 }
