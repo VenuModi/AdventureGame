@@ -16,6 +16,9 @@ public class Game {
                 THE FORGOTTEN CASTLE
             =============================
             """);
+
+        createCharacter();
+        player.showAll();
         menu.showMainMenu();
     }
 
