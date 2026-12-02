@@ -18,8 +18,16 @@ public class Game {
             """);
 
         createCharacter();
-        player.showAll();
-        menu.showMainMenu();
+
+        boolean won = false;
+        boolean quit = false;
+
+        while (player.getHp() > 0 && !won && !quit) {
+
+            menu.showMainMenu();
+
+            break;
+        }
     }
 
     private void createCharacter() {
@@ -43,4 +51,5 @@ public class Game {
 
         System.out.println("\nWelcome " + name + "!");
     }
+
 }
