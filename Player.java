@@ -46,19 +46,8 @@ public class Player {
     }
 
     /** alternative version where it asks for a name */
-    Player() {
-        name = System.console().readLine("name: "); // the player writes the name they want into the console
-
-        lvl = 0;
-        xp = 0;
-
-        mind = 0;
-
-        body = 0;
-        hpPercent = 100;
-        hpMax = 100;
-
-        spirit = 0;
+    Player() { // apparently you can call this(arg) from one constructor to another
+        this( System.console().readLine("name: ")) ; // the player writes the name they want into the console
     }
 
     /** adds 'addedXp' amount of xp to the character */
@@ -66,7 +55,7 @@ public class Player {
 
         xp += addedXp;
 
-        while (xp > xpPerLvl) {
+        while (xp >= xpPerLvl) {
             xp -= xpPerLvl;
             lvlUp();
         }
