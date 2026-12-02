@@ -42,6 +42,9 @@ public class Room {
         
             //start the challenge
             challenge.startChallenge(player, scanner);
+
+
+            
             //checking whether the challenge is completed 
             if (challenge.isChallengeCompleted()){
                 this.isRoomCompleted=true;
