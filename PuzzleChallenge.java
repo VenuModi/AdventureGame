@@ -20,9 +20,9 @@ public class PuzzleChallenge implements Challenge {
 	}
 
 	@Override
-	public void startChallenge(Player player) {
+	public void startChallenge(Player player, Scanner scanner) {
  
-		Scanner scanner = new Scanner(System.in);
+		
 		while (!puzzleCompleted && player.getPlayerHealth() > 0) {
 			// Puzzle challenge logic can be added here.
 		System.out.println("Your puzzle challenge question: " + question);
