@@ -1,4 +1,21 @@
-public class Combat {
+import java.util.Scanner;
+
+public class Combat implements Challenge {
+
+    @Override
+    public void startChallenge(Player player, Scanner scanner) {
+        goblinFight(player);
+    }
+
+    @Override
+    public boolean isChallengeCompleted() {
+        return !opponent.alive;
+    }
+
+    @Override
+    public boolean wantsToReturn() {
+        return isChallengeCompleted();
+    }
 
     static String tutorialString = """
 
@@ -30,16 +47,16 @@ public class Combat {
 
             """;
 
+    static Player opponent = new Player("the goblin");
+
     static void goblinFight(Player player) {
 
-        Player goblin = new Player("the goblin");
-
-        // goblin customization goes here, for example 'goblin.maxHp += 40'
+        // opponent customization goes here, for example 'opponent.maxHp += 40'
 
         int roundsPerTurn = 3;
 
         System.out.println(tutorialString);
-        System.out.println("you are fighting: " + '"' + goblin.name + '"');
+        System.out.println("you are fighting: " + '"' + opponent.name + '"');
         System.out.println();
 
         while (true) {
@@ -54,7 +71,7 @@ public class Combat {
 
                 for (int i = 1; i <= roundsPerTurn; i++) { // you get 3 actions per turn
 
-                    if (!goblin.alive) { // if the opponent is already dead skip the rest of the actions
+                    if (!opponent.alive) { // if the opponent is already dead skip the rest of the actions
                         break;
                     }
 
@@ -65,8 +82,8 @@ public class Combat {
 
                     if (choice == 1) {
                         System.out.println();
-                        player.attack(goblin);
-                        goblin.showHp();
+                        player.attack(opponent);
+                        opponent.showHp();
                     }
 
                     if (choice == 2) {
@@ -76,30 +93,37 @@ public class Combat {
                     }
 
                 }
-                if (goblin.alive) { // honestly this is not the best code, but it works, 
+                if (opponent.alive) { // honestly this is not the best code, but it works,
                     System.out.println();
                     System.console().readLine(player.name + "'s turn is over, press ENTER to continue: "); // lets the
+                                                                                                           // player
+                                                                                                           // read
+                                                                                                           // their
+                                                                                                           // final
+                                                                                                           // turn
+                                                                                                           // before
+                                                                                                           // starting
+                                                                                                           // the
+                                                                                                           // next's
                 }
-                // player read
-                // their final
-                // turn before
-                // starting the
-                // next's
+
                 System.out.println();
                 System.out.println();
                 System.out.println();
             }
 
             else {
+                System.out.println(" YOU LOSE, boo ");
                 break;
                 // you lose screen here
             }
 
-            if (goblin.alive) {
+            if (opponent.alive) {
 
-                System.out.println(goblin.name + "'s turn");
+                System.out.println(opponent.name + "'s turn");
 
-                for (int i = 1; i <= roundsPerTurn; i++) { // the goblin is to dumb to block, and will use all 3 of its
+                for (int i = 1; i <= roundsPerTurn; i++) { // the opponent is to dumb to block, and will use all 3 of
+                                                           // its
                                                            // actions to attack.
 
                     if (!player.alive) { // if the player is already dead skip the rest of the actions
@@ -107,24 +131,25 @@ public class Combat {
                     }
 
                     System.out.println();
-                    goblin.attack(player);
+                    opponent.attack(player);
                     player.showHp();
                 }
 
-                if (player.alive){
+                if (player.alive) {
                     System.out.println();
-                    System.console().readLine(goblin.name + "'s turn is over, press ENTER to continue: "); // lets the
+                    System.console().readLine(opponent.name + "'s turn is over, press ENTER to continue: "); // lets the
                 }
-                                                                                                       // player read
-                                                                                                       // the goblin's
-                                                                                                       // actions before
-                                                                                                       // starting their
-                                                                                                       // turn
+                // player read
+                // the opponent's
+                // actions before
+                // starting their
+                // turn
                 System.out.println();
                 System.out.println();
                 System.out.println();
 
             } else {
+                System.out.println(" YOU WIN the combat, yay! ");
                 break;
                 // you win room screen here
             }

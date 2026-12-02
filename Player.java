@@ -87,9 +87,9 @@ public class Player {
 
         String options = """
                 what would you like to boost?
-                1. mind
-                2. body
-                3. spirit (luck)
+                1. mind (does nothing in this version)
+                2. body (increases your physical stats)
+                3. spirit/luck (does nothing in this version)
                 """;
         int minOption = 1;
         int maxOption = 3;
