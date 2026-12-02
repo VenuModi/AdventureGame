@@ -137,6 +137,7 @@ public class Player {
 
         if (hpPercent <= 0) {
             System.out.println(name + " IS DEAD! ");
+            this.alive = false;
             // NOTE: 'you lose screen' goes here when it is finished
         }
     }
