@@ -1,10 +1,10 @@
+
 import java.util.HashSet;
 import java.util.Set;
 
 public class Player {
 
     // Character variables
-
     String name; // name of character
 
     boolean alive;
@@ -22,14 +22,15 @@ public class Player {
     int hpMax; // maximum possible hp
 
     // combat mainly
-
     int strength;
 
     long block;
 
     private final Set<KeyType> keys = new HashSet<>();
 
-    /** Creates player instance */
+    /**
+     * Creates player instance
+     */
     Player(String name) {
         this.name = name;
 
@@ -50,12 +51,16 @@ public class Player {
         block = 0;
     }
 
-    /** alternative version where it asks for a name */
+    /**
+     * alternative version where it asks for a name
+     */
     Player() { // apparently you can call this(arg) from one constructor to another
-        this( System.console().readLine("name: ")) ; // the player writes the name they want into the console
+        this(System.console().readLine("name: ")); // the player writes the name they want into the console
     }
 
-    /** adds 'addedXp' amount of xp to the character */
+    /**
+     * adds 'addedXp' amount of xp to the character
+     */
     void addXp(int addedXp) {
 
         xp += addedXp;
@@ -67,7 +72,9 @@ public class Player {
 
     }
 
-    /** Triggers the level up screen */
+    /**
+     * Triggers the level up screen
+     */
     void lvlUp() {
 
         System.out.println();
@@ -122,8 +129,7 @@ public class Player {
     }
 
     /**
-     * translates damage into Percent of hpMax,
-     * removes that much from hpPercent
+     * translates damage into Percent of hpMax, removes that much from hpPercent
      */
     void takeDamage(long takenDamage) {
         double damagePercent = (takenDamage * 100.0) / hpMax;
@@ -136,7 +142,9 @@ public class Player {
         }
     }
 
-    /** calculates how much damage the attack is gonna do to the selected target */
+    /**
+     * calculates how much damage the attack is gonna do to the selected target
+     */
     void attack(Player target) {
 
         long damage = strengthCheck();
@@ -151,8 +159,8 @@ public class Player {
         System.out.println();
 
         if (target.block > 0) { // if there is any block
-            System.out.println(target.name + " blocks " + target.block ); // print out how much block there is
-            
+            System.out.println(target.name + " blocks " + target.block); // print out how much block there is
+
             if (damage >= target.block / 2) { // if damage is at least half of block, block is halved
                 System.out.print(target.name + "'s block is weakened from " + target.block);
                 target.block = Math.round(target.block / 2);
@@ -160,81 +168,106 @@ public class Player {
             }
 
             System.out.println();
-            
-        }
-        
-            System.out.println(target.name + " takes " + hurt + " damage ");
-        
 
+        }
+
+        System.out.println(target.name + " takes " + hurt + " damage ");
 
     }
 
-    /** returns a value from 0% -> 200% of strength */
+    /**
+     * returns a value from 0% -> 200% of strength
+     */
     long strengthCheck() {
 
         long variance = Math.round((Math.random() - Math.random()) * 10) * 10; // variance is how many percent ( in
-                                                                               // steps of 10% at a time ) more/less of
-                                                                               // strength that result is gonna be
+        // steps of 10% at a time ) more/less of
+        // strength that result is gonna be
 
         long result = Math.round(strength * ((100 + variance) / 100.0)); // result is randomly selected on a scale of 0%
-                                                                         // -> 200% of strength
+        // -> 200% of strength
 
         return result;
 
     }
 
-    /** ( inverted takeDamage() ) */
+    /**
+     * ( inverted takeDamage() )
+     */
     void addHealing(int addedHealing) {
         takeDamage(-addedHealing);
     }
 
-    /** returns the hp left as a number. */
+    /**
+     * returns the hp left as a number.
+     */
     float getHp() {
         double playerHp = hpMax * (hpPercent / 100.0);
         return Math.round(playerHp);
     }
 
-    /** prints out character name */
+    /**
+     * prints out character name
+     */
     void showName() {
         System.out.println("Name: " + name);
     }
 
-    /** prints out character level & xp */
+    /**
+     * prints out character level & xp
+     */
     void showProgress() {
         System.out.println("Level: " + lvl);
         System.out.println("xp: " + xp + "/" + xpPerLvl);
         // System.out.println("[" + "#".repeat(xp) + "-".repeat(100 - xp) + "]" );
     }
 
-    /** prints out the amount of time each category has been boosted already */
+    /**
+     * prints out the amount of time each category has been boosted already
+     */
     void showParentStats() {
         System.out.println("mind: " + mind);
         System.out.println("body: " + body);
         System.out.println("spirit (luck): " + spirit);
     }
 
-    /** prints out character hp */
+    /**
+     * prints out character hp
+     */
     void showHp() {
         System.out.println(name + "'s hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
     }
 
-    /** prints out character stats */
+    /**
+     * prints out character stats
+     */
     void showAll() {
+
+        System.out.println("\n ====== CHARACTER STATISTICS ======");
+
         showName();
         showProgress();
         showHp();
 
+        System.out.println("Strength: " + strength);
+
+        System.out.println("Keys collected:" + getKeyCount() + "/" + KeyType.values().length);
+
+        showKeyStatus();
+
+        System.out.println("===============================");
+
     }
 
-     public boolean collectKey (KeyType key) {
+    public boolean collectKey(KeyType key) {
         return keys.add(key);
     }
 
-    public boolean hasKey (KeyType key) {
+    public boolean hasKey(KeyType key) {
         return keys.contains(key);
     }
 
-    public int getKeyCount () {
+    public int getKeyCount() {
         return keys.size();
     }
 

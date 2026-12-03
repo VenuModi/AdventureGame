@@ -27,7 +27,7 @@ public class PuzzleChallenge implements Challenge {
             System.out.println("Your puzzle challenge question: " + question);
 
             //Asking the player to enter the answer
-            System.out.println("Enter the answer the above question");
+            System.out.println("Enter the answer for the above question");
             String playersAnswer = scanner.nextLine().trim();
 
             //checking if the playersanswer matches with the correctanswer we have created during puzzlechallenge object creation in Game.java

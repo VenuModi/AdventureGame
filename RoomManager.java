@@ -18,7 +18,7 @@ public class RoomManager {
 
             Room room = rooms.get(i);
 
-            System.out.println((i + 1) + ". " + room.roomName);
+            System.out.print((i + 1) + ". " + room.roomName);
 
             if (room.isRoomCompleted) {
 
