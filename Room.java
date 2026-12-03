@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class Room {
@@ -14,12 +15,12 @@ public class Room {
     Challenge challenge;
     chellenge = new PuPuzzleChallenge();
     challeneg = new GoblinChallenge();
-    */
-    Challenge challenge; 
+     */
+    Challenge challenge;
 
     String challengeDescription; // I want the player what kind type of challenge the player going to solve.
 
-    public Room(String rooName, KeyType keyType, Challenge challenge, String challengeDescription){
+    public Room(String roomName, KeyType keyType, Challenge challenge, String challengeDescription) {
         this.roomName = roomName;
         this.keyType = keyType;
         this.challenge = challenge;
@@ -28,42 +29,36 @@ public class Room {
     }
 
     //Once the player chooses the room, he needs to enter the room to take the challenge 
-    public void enterTheRoom(Player player, Scanner scanner){ 
+    public void enterTheRoom(Player player, Scanner scanner) {
 
         //I am checking whether has already completed the room before allowing the player to enter
-        if (this.isRoomCompleted){
-        
-         System.out.println("You have already completed the room : "+ this.roomName);
+        if (this.isRoomCompleted) {
 
-        }else{
-            System.out.println("You have entered : "+ this.roomName);
-            System.out.println("Your challenge is : "  + this.challengeDescription);
+            System.out.println("You have already completed the room : " + this.roomName);
 
-        
+        } else {
+            System.out.println("You have entered : " + this.roomName);
+            System.out.println("Your challenge is : " + this.challengeDescription);
+
             //start the challenge
             challenge.startChallenge(player, scanner);
 
-
-            
             //checking whether the challenge is completed 
-            if (challenge.isChallengeCompleted()){
-                this.isRoomCompleted=true;
-                System.out.println("Great, you have completed the " + this.roomName + "room");
+            if (challenge.isChallengeCompleted()) {
+                this.isRoomCompleted = true;
+                System.out.println("Great, you have completed the " + this.roomName + " room");
                 if (player.collectKey(keyType)) {
 
-                System.out.println("You found the " + keyType + " key!! + 100XP");
+                    System.out.println("You found the " + keyType + " key!! + 100XP");
+                    player.lvlUp();
+                    player.addXp(10);
 
                     // neeed to add a logic to increase the level and experience based on sixten code update
+                }
             }
-            }
-            
-            
-           
+
         }
 
-        
+    }
 
-    }  
-
-    
 }
