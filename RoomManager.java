@@ -1,16 +1,55 @@
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class RoomManager {
 
     private final ArrayList<Room> rooms = new ArrayList<>(); //store room objects
 
+    public RoomManager() {
+        createRooms();
+    }
+
+    public void showRooms() {
+
+        System.out.println("\n====== CHOOSE A ROOM ======");
+
+        for (int i = 0; i < rooms.size(); i++) {
+
+            Room room = rooms.get(i);
+
+            System.out.println((i + 1) + ". " + room.roomName);
+
+            if (room.isRoomCompleted) {
+
+                System.out.println(" [Completed]");
+            } else {
+                System.out.println("[Available]");
+            }
+        }
+        System.out.println("0. Return to hall.");
+    }
+
+    public void enterRoom(int choice, Player player, Scanner scanner) {
+
+        if (choice >= 1 && choice <= rooms.size()) {
+
+            Room selectedRoom = rooms.get(choice - 1);
+
+            selectedRoom.enterTheRoom(player, scanner);
+        }
+    }
+
+    public int getRoomCount() {
+        return rooms.size();
+    }
+
     private void createRooms() {
 
         //Library room
         PuzzleChallenge libraryChallenge = new PuzzleChallenge(
-                "What has many keys but cannot open a lock?",
-                "Piano"
+                "The more stories I hold, the heavier I get, yet I never grow legs. What am I?",
+                "Bookshelf"
         );
         Room theAncientLibrary = new Room(
                 "THE ANCIENT LIBRARY",
@@ -53,6 +92,17 @@ public class RoomManager {
                 "Find the secret code.");
 
         rooms.add(theTreasureVault);
+
+        Combat goblinChallenge = new Combat();
+
+        Room theDungeon = new Room(
+                "THE DUNGEON",
+                KeyType.EMERALD,
+                goblinChallenge,
+                "Defeat the Goblin."
+        );
+
+        rooms.add(theDungeon);
 
     }
 

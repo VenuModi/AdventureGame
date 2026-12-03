@@ -1,11 +1,16 @@
 
 import java.util.Scanner;
+import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 
 public class Game {
 
     private final Menu menu = new Menu();
 
     private final Scanner scanner = new Scanner(System.in);
+
+    private final RoomManager roomManager = new RoomManager();
+
+    private final ExitDoor exitDoor = new ExitDoor();
 
     private Player player;
 
@@ -28,11 +33,11 @@ public class Game {
 
             menu.showMainMenu();
 
-            int choice = readChoice();
+            int choice = readChoice(0, 5);
 
             switch (choice) {
                 case 1:
-                    System.out.println("Room selection coming soon");
+                    exploreRoom();
                     break;
 
                 case 2:
@@ -44,7 +49,7 @@ public class Game {
                     break;
 
                 case 4:
-                    System.out.println("Exit door coming soon.");
+                    won = exitDoor.tryOpen(player);
                     break;
 
                 case 5:
@@ -94,7 +99,18 @@ public class Game {
         System.out.println("\nWelcome " + name + "!");
     }
 
-    private int readChoice() {
+    private void exploreRoom() {
+        roomManager.showRooms();
+
+        int choice = readChoice(0, roomManager.getRoomCount());
+
+        if (choice != 0) {
+
+            roomManager.enterRoom(choice, player, scanner);
+        }
+    }
+
+    private int readChoice(int minimum, int maximum) {
 
         while (true) {
             System.out.println("Enter your choice: ");
@@ -102,11 +118,11 @@ public class Game {
             try {
                 int choice = Integer.parseInt(scanner.nextLine().trim());
 
-                if (choice >= 0 && choice <= 5) {
+                if (choice >= minimum && choice <= maximum) {
 
                     return choice;
                 }
-                System.out.println("Please choose between 0 and 5.");
+                System.out.println("Please choose between " + minimum + " and " + maximum + ".");
 
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a number.");
