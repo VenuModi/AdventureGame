@@ -46,10 +46,12 @@ public class Room {
             //checking whether the challenge is completed 
             if (challenge.isChallengeCompleted()) {
                 this.isRoomCompleted = true;
-                System.out.println("Great, you have completed the " + this.roomName + "room");
+                System.out.println("Great, you have completed the " + this.roomName + " room");
                 if (player.collectKey(keyType)) {
 
                     System.out.println("You found the " + keyType + " key!! + 100XP");
+                    player.lvlUp();
+                    player.addXp(10);
 
                     // neeed to add a logic to increase the level and experience based on sixten code update
                 }
