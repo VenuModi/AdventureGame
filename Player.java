@@ -137,7 +137,7 @@ public class Player {
 
         hpPercent -= (Math.round(damagePercent));
 
-        if (hpPercent <= 0){
+        if (hpPercent <= 0) {
             hpPercent = 0;
             this.isAlive = false;
         }
@@ -167,8 +167,7 @@ public class Player {
         if (hurt < 0) {
             hurt = 0;
         }
-        
-        
+
         if (target.block > 0) { // if there is any block
             System.out.println(target.name + " blocks " + target.block); // print out how much block there is
 
@@ -183,7 +182,7 @@ public class Player {
         }
 
         System.out.println(target.name + " takes " + hurt + " damage ");
-        
+
         target.takeDamage(hurt);
     }
 
