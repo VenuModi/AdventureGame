@@ -83,7 +83,7 @@ public class Combat implements Challenge {
                     if (choice == 1) {
                         System.out.println();
                         player.attack(opponent);
-                        opponent.showHp();
+                        // opponent.showHp();
                     }
 
                     if (choice == 2) {
@@ -132,7 +132,7 @@ public class Combat implements Challenge {
 
                     System.out.println();
                     opponent.attack(player);
-                    player.showHp();
+                    // player.showHp();
                 }
 
                 if (player.alive) {

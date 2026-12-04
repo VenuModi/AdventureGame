@@ -132,12 +132,22 @@ public class Player {
      * translates damage into Percent of hpMax, removes that much from hpPercent
      */
     void takeDamage(long takenDamage) {
+
         double damagePercent = (takenDamage * 100.0) / hpMax;
+
         hpPercent -= (Math.round(damagePercent));
 
-        if (hpPercent <= 0) {
-            System.out.println(name + " IS DEAD! ");
+        if (hpPercent < 0){
+            hpPercent = 0;
             this.alive = false;
+        }
+
+        showHp();
+
+        if (!this.alive) {
+
+            System.err.println();
+            System.out.println(name + " IS DEAD! ");
             // NOTE: 'you lose screen' goes here when it is finished
         }
     }
@@ -148,16 +158,17 @@ public class Player {
     void attack(Player target) {
 
         long damage = strengthCheck();
-        long hurt = damage - target.block;
-        if (hurt < 0) {
-            hurt = 0;
-        }
-        target.takeDamage(hurt);
-
         System.out.println();
         System.out.println(this.name + " attacks " + target.name + " for " + damage + " damage ");
         System.out.println();
 
+        long hurt = damage - target.block;
+
+        if (hurt < 0) {
+            hurt = 0;
+        }
+        
+        
         if (target.block > 0) { // if there is any block
             System.out.println(target.name + " blocks " + target.block); // print out how much block there is
 
@@ -172,7 +183,8 @@ public class Player {
         }
 
         System.out.println(target.name + " takes " + hurt + " damage ");
-
+        
+        target.takeDamage(hurt);
     }
 
     /**
