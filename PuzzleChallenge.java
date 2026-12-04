@@ -34,22 +34,7 @@ public class PuzzleChallenge implements Challenge {
             }
 
             
-
-            if (!scanner.hasNextInt()) {
-                System.out.println("Please enter a number.");
-                scanner.nextLine();
-                continue;
-            }
-
-            //Asking the player to enter the answer
-            System.out.println("Enter the answer for the above question");
-            int playersAnswer = scanner.nextInt();
-            scanner.nextLine();
-
-            if (playersAnswer < 1 || playersAnswer > multipleOptions.length) {
-                    System.out.println("Invalid choice , Please enter a value between 1 and 4.");
-                continue;
-                }           
+            int playersAnswer = ConsoleInput.numberInput(1, 4,"");
 
              //checking if the playersanswer matches with the correctanswer we have created during puzzlechallenge object creation in Game.java
             if (playersAnswer == correctAnswer) {
