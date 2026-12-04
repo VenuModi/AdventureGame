@@ -109,7 +109,6 @@ public class Combat implements Challenge {
             else {
                 System.out.println(" YOU LOSE, boo ");
                 break;
-                // you lose screen here
             }
 
             if (opponent.isAlive) {
@@ -145,7 +144,6 @@ public class Combat implements Challenge {
             } else {
                 System.out.println(" YOU WIN the combat, yay! ");
                 break;
-                // you win room screen here
             }
 
         }

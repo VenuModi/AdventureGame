@@ -148,7 +148,6 @@ public class Player {
 
             System.err.println();
             System.out.println(name + " IS DEAD! ");
-            // NOTE: 'you lose screen' goes here when it is finished
         }
     }
 
@@ -213,7 +212,7 @@ public class Player {
     /**
      * returns the hp left as a number.
      */
-    float getHp() {
+    double getHp() {
         double playerHp = hpMax * (hpPercent / 100.0);
         return Math.round(playerHp);
     }
