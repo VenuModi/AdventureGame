@@ -10,12 +10,12 @@ public class Room {
     boolean isRoomCompleted;  // we have requirement if player chooses room which her already been , we can check whether the room is completed or not before allowing  player enter the room
 
     /** Creating a Challenge object reference, so that we can identify which challenge belongs to the room. 
-    Since the puzzlechalleneg and goblinchallenge are implementing the "Challenge" interface, 
+    Since the puzzlechallenge and goblinchallenge are implementing the "Challenge" interface, 
     the room.java can refer to either puzzlechallenge object and goblinChallenge
     Challenge challenge;
     chellenge = new PuPuzzleChallenge();
     challeneg = new GoblinChallenge();
-     **/
+     */
     Challenge challenge;
 
     String challengeDescription; // I want the player what kind type of challenge the player going to solve.
@@ -50,10 +50,10 @@ public class Room {
                 if (player.collectKey(keyType)) {
 
                     System.out.println("You found the " + keyType + " key!! + 100XP");
-                    //player.lvlUp();
+                    
                     player.addXp(100);
 
-                    // neeed to add a logic to increase the level and experience based on sixten code update
+                    
                 }
             }
 
