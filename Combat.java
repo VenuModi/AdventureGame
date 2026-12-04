@@ -9,7 +9,7 @@ public class Combat implements Challenge {
 
     @Override
     public boolean isChallengeCompleted() {
-        return !opponent.alive;
+        return !opponent.isAlive;
     }
 
     @Override
@@ -63,7 +63,7 @@ public class Combat implements Challenge {
 
             // this whole thing should probably be broken out into its own method called
             // playerTurn() or something like that
-            if (player.alive) { // as long as your hp is > 0%
+            if (player.isAlive) { // as long as your hp is > 0%
 
                 player.block = 0; // resets the players block at the start of their turn
 
@@ -71,7 +71,7 @@ public class Combat implements Challenge {
 
                 for (int i = 1; i <= roundsPerTurn; i++) { // you get 3 actions per turn
 
-                    if (!opponent.alive) { // if the opponent is already dead skip the rest of the actions
+                    if (!opponent.isAlive) { // if the opponent is already dead skip the rest of the actions
                         break;
                     }
 
@@ -93,18 +93,12 @@ public class Combat implements Challenge {
                     }
 
                 }
-                if (opponent.alive) { // honestly this is not the best code, but it works,
+                if (opponent.isAlive) { // honestly this is not the best code, but it works,
                     System.out.println();
-                    System.console().readLine(player.name + "'s turn is over, press ENTER to continue: "); // lets the
-                                                                                                           // player
-                                                                                                           // read
-                                                                                                           // their
-                                                                                                           // final
-                                                                                                           // turn
-                                                                                                           // before
-                                                                                                           // starting
-                                                                                                           // the
-                                                                                                           // next's
+
+                    // lets the player read their final turn before starting  the next's
+                                                                                                           
+                    System.console().readLine(player.name + "'s turn is over, press ENTER to continue: "); 
                 }
 
                 System.out.println();
@@ -118,7 +112,7 @@ public class Combat implements Challenge {
                 // you lose screen here
             }
 
-            if (opponent.alive) {
+            if (opponent.isAlive) {
 
                 System.out.println(opponent.name + "'s turn");
 
@@ -126,7 +120,7 @@ public class Combat implements Challenge {
                                                            // its
                                                            // actions to attack.
 
-                    if (!player.alive) { // if the player is already dead skip the rest of the actions
+                    if (!player.isAlive) { // if the player is already dead skip the rest of the actions
                         break;
                     }
 
@@ -135,7 +129,7 @@ public class Combat implements Challenge {
                     // player.showHp();
                 }
 
-                if (player.alive) {
+                if (player.isAlive) {
                     System.out.println();
                     System.console().readLine(opponent.name + "'s turn is over, press ENTER to continue: "); // lets the
                 }

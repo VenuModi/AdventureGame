@@ -7,7 +7,7 @@ public class Player {
     // Character variables
     String name; // name of character
 
-    boolean alive;
+    boolean isAlive;
 
     int lvl; // what level the character is at
     int xp; // how many % close the character is to leveling up
@@ -34,9 +34,9 @@ public class Player {
     Player(String name) {
         this.name = name;
 
-        alive = true;
+        isAlive = true;
 
-        lvl = 0;
+        lvl = 1;
         xp = 0;
 
         mind = 0;
@@ -112,7 +112,7 @@ public class Player {
 
     }
 
-    void boostMind(int boost) { // bost all mind stats
+    void boostMind(int boost) { // boost all mind stats
         mind += 1;
     }
 
@@ -139,12 +139,12 @@ public class Player {
 
         if (hpPercent < 0){
             hpPercent = 0;
-            this.alive = false;
+            this.isAlive = false;
         }
 
         showHp();
 
-        if (!this.alive) {
+        if (!this.isAlive) {
 
             System.err.println();
             System.out.println(name + " IS DEAD! ");

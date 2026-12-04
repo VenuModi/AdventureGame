@@ -50,8 +50,8 @@ public class Room {
                 if (player.collectKey(keyType)) {
 
                     System.out.println("You found the " + keyType + " key!! + 100XP");
-                    player.lvlUp();
-                    player.addXp(10);
+                    //player.lvlUp();
+                    player.addXp(100);
 
                     // neeed to add a logic to increase the level and experience based on sixten code update
                 }
