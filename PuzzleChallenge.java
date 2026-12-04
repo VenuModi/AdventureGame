@@ -7,16 +7,18 @@ public class PuzzleChallenge implements Challenge {
     //When the player chooses which room to enter , then the respective room's challenge question and answer can be presented to the player. 
     //Based on the challenge we can update the question and answer variable (Reuse)
     private String question;
-    private String correctAnswer;
+    private int correctAnswer;
     private boolean puzzleCompleted = false; // this variable is to check whether the player has completed each puzzle
     private boolean wantsToReturnToHall = false;
+    private String[] multipleOptions;
 
     //the constructor initializes the puzzle question and answer when we create a PuzzleChallenge object in Game.java file.
     //Every time a user creates a room object say for: acient library, experiiement , treasure vault. we can pass this puzzle challenge constructor as one argument for the Room constructr.
     //it will give us to create unique question and answer based on the type of room object is created
-    public PuzzleChallenge(String question, String correctAnswer) {
+    public PuzzleChallenge(String question, int correctAnswer, String[] multipleOptions) {
         this.question = question;
         this.correctAnswer = correctAnswer;
+        this.multipleOptions = multipleOptions;
     }
 
     @Override
@@ -26,22 +28,42 @@ public class PuzzleChallenge implements Challenge {
             // Puzzle challenge logic can be added here.
             System.out.println("Your puzzle challenge question: " + question);
 
+           
+            for (int i = 0 ; i < multipleOptions.length; i++) {
+                System.out.println((i+1) + ": "+ multipleOptions[i]);
+            }
+
+            
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
+
             //Asking the player to enter the answer
             System.out.println("Enter the answer for the above question");
-            String playersAnswer = scanner.nextLine().trim();
+            int playersAnswer = scanner.nextInt();
+            scanner.nextLine();
 
-            //checking if the playersanswer matches with the correctanswer we have created during puzzlechallenge object creation in Game.java
-            if (playersAnswer.equalsIgnoreCase(correctAnswer)) {
+            if (playersAnswer < 1 || playersAnswer > multipleOptions.length) {
+                    System.out.println("Invalid choice , Please enter a value between 1 and 4.");
+                continue;
+                }           
+
+             //checking if the playersanswer matches with the correctanswer we have created during puzzlechallenge object creation in Game.java
+            if (playersAnswer == correctAnswer) {
 
                 System.out.println("Your answer is correct");
 
                 puzzleCompleted = true;
-                wantsToReturnToHall = true;
+            
+                
             } else {
 
                 System.out.println("Your answer is incorrect");
                 //decreasing the health of the player 
-                player.takeDamage(10);
+                player.takeDamage(20);
                 System.out.println("Your current health is : " + player.getHp());
 
             }
