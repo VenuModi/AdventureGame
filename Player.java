@@ -1,123 +1,302 @@
+
 import java.util.HashSet;
+import java.util.Set;
 
 public class Player {
 
-    // Store the player's information
-    private String name;
-    private int health;
-    private int maxHealth;
-    private int level;
-    private int experience;
+    // Character variables
+    String name; // name of character
 
-    // Store collected keys without duplicates
-    private HashSet<KeyType> collectedKeys;
+    boolean isAlive;
 
-    // Constructor sets the starting player values
-    public Player(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be empty.");
-        }
+    int lvl; // what level the character is at
+    int xp; // how many % close the character is to leveling up
 
+    int xpPerLvl = 100; // how much xp is required to go up one level
+
+    int mind;
+    int body;
+    int spirit;
+
+    int hpPercent; // how many % remain
+    int hpMax; // maximum possible hp
+
+    // combat mainly
+    int strength;
+
+    long block;
+
+    private final Set<KeyType> keys = new HashSet<>();
+
+    /**
+     * Creates player instance
+     */
+    Player(String name) {
         this.name = name;
-        health = 100;
-        maxHealth = 100;
-        level = 1;
-        experience = 0;
 
-        // Create an empty set for collected keys
-        collectedKeys = new HashSet<>();
+        isAlive = true;
+
+        lvl = 1;
+        xp = 0;
+
+        mind = 0;
+
+        body = 0;
+        hpPercent = 100;
+        hpMax = 100;
+
+        spirit = 0;
+
+        strength = 10;
+        block = 0;
     }
 
-    // Return the player's name
-    public String getName() {
-        return name;
+    /**
+     * alternative version where it asks for a name
+     */
+    Player() { // apparently you can call this(arg) from one constructor to another
+        this(System.console().readLine("name: ")); // the player writes the name they want into the console
     }
 
-    // Return current health
-    public int getHealth() {
-        return health;
-    }
+    /**
+     * adds 'addedXp' amount of xp to the character
+     */
+    void addXp(int addedXp) {
 
-    // Return maximum health
-    public int getMaxHealth() {
-        return maxHealth;
-    }
+        xp += addedXp;
 
-    // Check if the player is still alive
-    public boolean isAlive() {
-        return health > 0;
-    }
-
-    // Reduce health when the player takes damage
-    public void takeDamage(int damage) {
-
-        if (damage <= 0 || !isAlive()) {
-            return;
+        while (xp >= xpPerLvl) {
+            xp -= xpPerLvl;
+            lvlUp();
         }
 
-        health -= damage;
+    }
 
-        // Health cannot go below zero
-        if (health < 0) {
-            health = 0;
+    /**
+     * Triggers the level up screen
+     */
+    void lvlUp() {
+
+        System.out.println();
+        System.out.print("LEVEL UP! from level " + lvl);
+        lvl += 1;
+        System.out.println(" to level " + lvl);
+
+        System.out.println();
+        showParentStats();
+        System.out.println();
+
+        String options = """
+                what would you like to boost?
+                1. mind (does nothing in this version)
+                2. body (increases your physical stats)
+                3. spirit/luck (does nothing in this version)
+                """;
+        int minOption = 1;
+        int maxOption = 3;
+
+        int choice = ConsoleInput.numberInput(minOption, maxOption, options);
+        System.out.println();
+
+        if (choice == 1) {
+            boostMind(1);
         }
 
-        System.out.println("You lost " + damage + " HP.");
-        System.out.println("Health: " + health + "/" + maxHealth);
+        if (choice == 2) {
+            boostBody(1);
+        }
+
+        if (choice == 3) {
+            boostSpirit(1);
+        }
+
     }
 
-    // Add a new key to the player's collection
-    public void addKey(KeyType key) {
-        collectedKeys.add(key);
+    void boostMind(int boost) { // boost all mind stats
+        mind += 1;
     }
 
-    // Check if the player has a specific key
-    public boolean hasKey(KeyType key) {
-        return collectedKeys.contains(key);
+    void boostBody(int boost) { // boost all body stats
+        body += 1;
+
+        hpMax *= (1 + (boost / 10.0));
+
+        strength *= (1 + (boost / 10.0));
     }
 
-    // Return the number of collected keys
-    public int getKeyCount() {
-        return collectedKeys.size();
+    void boostSpirit(int boost) { // boost all luck stats
+        spirit += 1;
     }
 
-    // Add experience points to the player
-    public void gainExperience(int points) {
+    /**
+     * translates damage into Percent of hpMax, removes that much from hpPercent
+     */
+    void takeDamage(long takenDamage) {
 
-        experience += points;
+        double damagePercent = (takenDamage * 100.0) / hpMax;
 
-        // Check if the player has enough XP to level up
-        while (experience >= level * 100) {
-            levelUp();
+        hpPercent -= (Math.round(damagePercent));
+
+        if (hpPercent <= 0){
+            hpPercent = 0;
+            this.isAlive = false;
+        }
+
+        showHp();
+
+        if (!this.isAlive) {
+
+            System.err.println();
+            System.out.println(name + " IS DEAD! ");
+            // NOTE: 'you lose screen' goes here when it is finished
         }
     }
 
-    // Increase the player's level and health
-    private void levelUp() {
+    /**
+     * calculates how much damage the attack is gonna do to the selected target
+     */
+    void attack(Player target) {
 
-        level++;
-        maxHealth += 20;
-        health += 10;
+        long damage = strengthCheck();
+        System.out.println();
+        System.out.println(this.name + " attacks " + target.name + " for " + damage + " damage ");
+        System.out.println();
 
-        // Current health cannot exceed maximum health
-        if (health > maxHealth) {
-            health = maxHealth;
+        long hurt = damage - target.block;
+
+        if (hurt < 0) {
+            hurt = 0;
+        }
+        
+        
+        if (target.block > 0) { // if there is any block
+            System.out.println(target.name + " blocks " + target.block); // print out how much block there is
+
+            if (damage >= target.block / 2) { // if damage is at least half of block, block is halved
+                System.out.print(target.name + "'s block is weakened from " + target.block);
+                target.block = Math.round(target.block / 2);
+                System.out.println(" to " + target.block);
+            }
+
+            System.out.println();
+
         }
 
-        System.out.println("LEVEL UP!");
-        System.out.println("Your level is now " + level);
-        System.out.println("Maximum health increased to " + maxHealth);
-        System.out.println("You recovered 10 HP.");
+        System.out.println(target.name + " takes " + hurt + " damage ");
+        
+        target.takeDamage(hurt);
     }
 
-    // Display the player's statistics
-    public void showStats() {
+    /**
+     * returns a value from 0% -> 200% of strength
+     */
+    long strengthCheck() {
 
-        System.out.println("\n===== CHARACTER STATISTICS =====");
+        long variance = Math.round((Math.random() - Math.random()) * 10) * 10; // variance is how many percent ( in
+        // steps of 10% at a time ) more/less of
+        // strength that result is gonna be
+
+        long result = Math.round(strength * ((100 + variance) / 100.0)); // result is randomly selected on a scale of 0%
+        // -> 200% of strength
+
+        return result;
+
+    }
+
+    /**
+     * ( inverted takeDamage() )
+     */
+    void addHealing(int addedHealing) {
+        takeDamage(-addedHealing);
+    }
+
+    /**
+     * returns the hp left as a number.
+     */
+    float getHp() {
+        double playerHp = hpMax * (hpPercent / 100.0);
+        return Math.round(playerHp);
+    }
+
+    /**
+     * prints out character name
+     */
+    void showName() {
         System.out.println("Name: " + name);
-        System.out.println("Health: " + health + "/" + maxHealth);
-        System.out.println("Level: " + level);
-        System.out.println("Experience: " + experience + " XP");
-        System.out.println("Keys collected: " + getKeyCount() + "/4");
     }
+
+    /**
+     * prints out character level & xp
+     */
+    void showProgress() {
+        System.out.println("Level: " + lvl);
+        System.out.println("xp: " + xp + "/" + xpPerLvl);
+        // System.out.println("[" + "#".repeat(xp) + "-".repeat(100 - xp) + "]" );
+    }
+
+    /**
+     * prints out the amount of time each category has been boosted already
+     */
+    void showParentStats() {
+        System.out.println("mind: " + mind);
+        System.out.println("body: " + body);
+        System.out.println("spirit (luck): " + spirit);
+    }
+
+    /**
+     * prints out character hp
+     */
+    void showHp() {
+        System.out.println(name + "'s hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
+    }
+
+    /**
+     * prints out character stats
+     */
+    void showAll() {
+
+        System.out.println("\n ====== CHARACTER STATISTICS ======");
+
+        showName();
+        showProgress();
+        showHp();
+
+        System.out.println("Strength: " + strength);
+
+        System.out.println("Keys collected:" + getKeyCount() + "/" + KeyType.values().length);
+
+        showKeyStatus();
+
+        System.out.println("===============================");
+
+    }
+
+    public boolean collectKey(KeyType key) {
+        return keys.add(key);
+    }
+
+    public boolean hasKey(KeyType key) {
+        return keys.contains(key);
+    }
+
+    public int getKeyCount() {
+        return keys.size();
+    }
+
+    private void showKeyStatus() {
+
+        System.out.println("\n------ COLLECTED KEYS ------");
+
+        for (KeyType keyType : KeyType.values()) {
+
+            if (hasKey(keyType)) {
+
+                System.out.println(keyType + " Key: [Collected]");
+            } else {
+
+                System.out.println(keyType + " Key: [Missing]");
+            }
+        }
+    }
+
 }
