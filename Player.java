@@ -31,7 +31,7 @@ public class Player {
     /**
      * Creates player instance
      */
-    Player(String name) {
+    public Player(String name) {
         this.name = name;
 
         isAlive = true;
@@ -54,14 +54,14 @@ public class Player {
     /**
      * alternative version where it asks for a name
      */
-    Player() { // apparently you can call this(arg) from one constructor to another
+    public Player() { // apparently you can call this(arg) from one constructor to another
         this(System.console().readLine("name: ")); // the player writes the name they want into the console
     }
 
     /**
      * adds 'addedXp' amount of xp to the character
      */
-    void addXp(int addedXp) {
+    public void addXp(int addedXp) {
 
         xp += addedXp;
 
@@ -131,7 +131,7 @@ public class Player {
     /**
      * translates damage into Percent of hpMax, removes that much from hpPercent
      */
-    void takeDamage(long takenDamage) {
+    public void takeDamage(long takenDamage) {
 
         double damagePercent = (takenDamage * 100.0) / hpMax;
 
@@ -154,7 +154,7 @@ public class Player {
     /**
      * calculates how much damage the attack is gonna do to the selected target
      */
-    void attack(Player target) {
+    public void attack(Player target) {
 
         long damage = strengthCheck();
         System.out.println();
@@ -189,7 +189,7 @@ public class Player {
     /**
      * returns a value from 0% -> 200% of strength
      */
-    long strengthCheck() {
+    public long strengthCheck() {
 
         long variance = Math.round((Math.random() - Math.random()) * 10) * 10; // variance is how many percent ( in
         // steps of 10% at a time ) more/less of
@@ -205,14 +205,14 @@ public class Player {
     /**
      * ( inverted takeDamage() )
      */
-    void addHealing(int addedHealing) {
+    public void addHealing(int addedHealing) {
         takeDamage(-addedHealing);
     }
 
     /**
      * returns the hp left as a number.
      */
-    double getHp() {
+    public double getHp() {
         double playerHp = hpMax * (hpPercent / 100.0);
         return Math.round(playerHp);
     }
@@ -220,14 +220,14 @@ public class Player {
     /**
      * prints out character name
      */
-    void showName() {
+    public void showName() {
         System.out.println("Name: " + name);
     }
 
     /**
      * prints out character level & xp
      */
-    void showProgress() {
+    public void showProgress() {
         System.out.println("Level: " + lvl);
         System.out.println("xp: " + xp + "/" + xpPerLvl);
         // System.out.println("[" + "#".repeat(xp) + "-".repeat(100 - xp) + "]" );
@@ -236,7 +236,7 @@ public class Player {
     /**
      * prints out the amount of time each category has been boosted already
      */
-    void showParentStats() {
+    public void showParentStats() {
         System.out.println("mind: " + mind);
         System.out.println("body: " + body);
         System.out.println("spirit (luck): " + spirit);
@@ -245,14 +245,14 @@ public class Player {
     /**
      * prints out character hp
      */
-    void showHp() {
+    public void showHp() {
         System.out.println(name + "'s hp: " + getHp() + "/" + hpMax + " (" + hpPercent + "%" + ")");
     }
 
     /**
      * prints out character stats
      */
-    void showAll() {
+    public void showAll() {
 
         System.out.println("\n ====== CHARACTER STATISTICS ======");
 

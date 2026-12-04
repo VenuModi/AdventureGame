@@ -17,7 +17,7 @@ public class Combat implements Challenge {
         return isChallengeCompleted();
     }
 
-    static String tutorialString = """
+    private static final String tutorialString = """
 
             COMBAT TUTORIAL:
 
@@ -40,7 +40,7 @@ public class Combat implements Challenge {
 
             """;
 
-    static String options = """
+    private static final String options = """
 
             1. attack
             2. block
@@ -49,7 +49,7 @@ public class Combat implements Challenge {
 
     static Player opponent = new Player("the goblin");
 
-    static void goblinFight(Player player) {
+    public static void goblinFight(Player player) {
 
         // opponent customization goes here, for example 'opponent.maxHp += 40'
 
