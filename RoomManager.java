@@ -2,18 +2,23 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+//Responsible for creating, storing and managing the rooms.
 public class RoomManager {
 
+    //Stores all Room objects in an ArrayList
     private final ArrayList<Room> rooms = new ArrayList<>(); //store room objects
 
+    //Initialize all rooms when a RoomManager object is created
     public RoomManager() {
         createRooms();
     }
 
+    //Displays all rooms and their current completion status.
     public void showRooms() {
 
         System.out.println("\n====== CHOOSE A ROOM ======");
 
+        //Loop through the rooms from the ArrayList
         for (int i = 0; i < rooms.size(); i++) {
 
             Room room = rooms.get(i);
@@ -30,28 +35,33 @@ public class RoomManager {
         System.out.println("0. Return to hall.");
     }
 
+    //Allows the player to enter the selected room.
     public void enterRoom(int choice, Player player, Scanner scanner) {
 
+        //check the room number to prevent invalid indexes
         if (choice >= 1 && choice <= rooms.size()) {
 
-            Room selectedRoom = rooms.get(choice - 1);
+            Room selectedRoom = rooms.get(choice - 1); // -1 coz array index starts from 0
 
-            selectedRoom.enterTheRoom(player, scanner);
+            selectedRoom.enterTheRoom(player, scanner); //Start the room challenge
         }
     }
 
+    //Return the number of rooms available in the game.
     public int getRoomCount() {
         return rooms.size();
     }
 
+    //Create rooms, assign keys & challenges
     private void createRooms() {
 
         //Library room
         PuzzleChallenge libraryChallenge = new PuzzleChallenge(
                 "The more stories I hold, the heavier I get, yet I never grow legs. What am I?",
-                2,
-                new String[]{"Clock", "Bookshelf", "Computer", "Human"}
+                1,
+                new String[]{"Bookshelf", "Clock", "Computer", "Human"}
         );
+        //Connect puzzle to the deligated room & assign its key
         Room theAncientLibrary = new Room(
                 "THE ANCIENT LIBRARY",
                 KeyType.BRONZE,
@@ -63,8 +73,8 @@ public class RoomManager {
         //Experiment room
         PuzzleChallenge experimentChallenge = new PuzzleChallenge(
                 "I am light as a feather, yet even the strongest mutated specimen cannot hold me for more than five minutes. What am I?",
-                4,
-                new String[]{"Lead", "Attention", "Water", "Breath"}
+                1,
+                new String[]{"Breath", "Attention", "Water", "Lead"}
         );
 
         Room theExperimentChamber = new Room(
