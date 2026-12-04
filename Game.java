@@ -9,6 +9,8 @@ public class Game {
 
     private final RoomManager roomManager = new RoomManager();
 
+    private final GameInstructions gameInstructions = new GameInstructions();
+
     private final ExitDoor exitDoor = new ExitDoor();
 
     private Player player;
@@ -32,7 +34,7 @@ public class Game {
 
             menu.showMainMenu();
 
-            int choice = readChoice(0, 5);
+            int choice = readChoice(0, 4);
 
             switch (choice) {
                 case 1:
@@ -44,15 +46,11 @@ public class Game {
                     break;
 
                 case 3:
-                    System.out.println("Game instructions coming soon.");
+                    gameInstructions.showInstructions();
                     break;
 
                 case 4:
                     won = exitDoor.tryOpen(player);
-                    break;
-
-                case 5:
-                    System.out.println("Adventure guide coming soon.");
                     break;
 
                 case 0:

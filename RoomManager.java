@@ -5,7 +5,6 @@ import java.util.Scanner;
 public class RoomManager {
 
     private final ArrayList<Room> rooms = new ArrayList<>(); //store room objects
-    
 
     public RoomManager() {
         createRooms();
@@ -19,7 +18,7 @@ public class RoomManager {
 
             Room room = rooms.get(i);
 
-            System.out.print((i + 1) + ". " + room.roomName);
+            System.out.print((i + 1) + ". " + room.roomName + " ");
 
             if (room.isRoomCompleted) {
 
@@ -64,9 +63,8 @@ public class RoomManager {
         //Experiment room
         PuzzleChallenge experimentChallenge = new PuzzleChallenge(
                 "I am light as a feather, yet even the strongest mutated specimen cannot hold me for more than five minutes. What am I?",
-                1, 
+                1,
                 new String[]{"Breath", "Attention", "Water", "Lead"}
-                
         );
 
         Room theExperimentChamber = new Room(
@@ -87,7 +85,7 @@ public class RoomManager {
             Third digit: 9 - 2
             Fourth digit: 9 - 9
             """,
-            3, 
+                3,
                 new String[]{"9971", "9962", "9970", "9974"}
         );
         Room theTreasureVault = new Room(

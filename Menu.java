@@ -8,7 +8,6 @@ public class Menu {
         2. View character statistics
         3. View game instructions
         4. Approach exit door
-        5. Open adventure guide (PDF)
         0. Quit
         """);
 
