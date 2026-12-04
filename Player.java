@@ -137,7 +137,7 @@ public class Player {
 
         hpPercent -= (Math.round(damagePercent));
 
-        if (hpPercent < 0){
+        if (hpPercent <= 0){
             hpPercent = 0;
             this.isAlive = false;
         }
