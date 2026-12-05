@@ -1,4 +1,4 @@
-
+// This class handles the exit door and checks if the player has collected all four keys to escape the castle.
 public class ExitDoor {
 
     // This method checks if the player has collected all four keys.
@@ -15,8 +15,8 @@ public class ExitDoor {
         // The loop checks each key one by one.
         for (KeyType key : KeyType.values()) {
 
-            // Ask the Player class if the player has the current key.if yes,show that the
-            // lock is open.
+            // Ask the Player class if the player has the current key.if yes,show that the lock is open.
+         
             if (player.hasKey(key)) {
                 System.out.println(key + " lock: OPEN");
 
