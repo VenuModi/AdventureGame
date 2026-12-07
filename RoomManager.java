@@ -58,8 +58,8 @@ public class RoomManager {
         //Library room
         PuzzleChallenge libraryChallenge = new PuzzleChallenge(
                 "The more stories I hold, the heavier I get, yet I never grow legs. What am I?",
-                1,
-                new String[]{"Bookshelf", "Clock", "Computer", "Human"}
+                2,
+                new String[]{"Clock", "Bookshelf", "Computer", "Human"}
         );
         //Connect puzzle to the deligated room & assign its key
         Room theAncientLibrary = new Room(
@@ -73,8 +73,8 @@ public class RoomManager {
         //Experiment room
         PuzzleChallenge experimentChallenge = new PuzzleChallenge(
                 "I am light as a feather, yet even the strongest mutated specimen cannot hold me for more than five minutes. What am I?",
-                1,
-                new String[]{"Breath", "Attention", "Water", "Lead"}
+                4,
+                new String[]{"Lead", "Attention", "Water", "Breath"}
         );
 
         Room theExperimentChamber = new Room(
