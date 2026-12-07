@@ -41,7 +41,7 @@ public class ExitDoor {
         } else {
 
             // the player cannot escape yet.
-            System.out.println("\nYou still need more keys.");
+            System.out.println("\nYou need all 4 keys to escape.");
            
 
             // Return false to tell the Game class that the player has not won.
