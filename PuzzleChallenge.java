@@ -9,7 +9,7 @@ public class PuzzleChallenge implements Challenge {
     private String question;
     private int correctAnswer;
     private boolean puzzleCompleted = false; // this variable is to check whether the player has completed each puzzle
-    private boolean wantsToReturnToHall = false;
+   
     private String[] multipleOptions;
 
     //the constructor initializes the puzzle question and answer when we create a PuzzleChallenge object in Game.java file.
@@ -22,7 +22,7 @@ public class PuzzleChallenge implements Challenge {
     }
 
     @Override
-    public void startChallenge(Player player, Scanner scanner) {
+    public void startChallenge(Player player) {
 
         while (!puzzleCompleted && player.getHp() > 0) {
             // Puzzle challenge logic can be added here.
@@ -68,7 +68,7 @@ public class PuzzleChallenge implements Challenge {
 
     @Override
     public boolean wantsToReturn() {
-        return wantsToReturnToHall;
+        return isChallengeCompleted();
 
     }
 }

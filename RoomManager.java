@@ -36,14 +36,14 @@ public class RoomManager {
     }
 
     //Allows the player to enter the selected room.
-    public void enterRoom(int choice, Player player, Scanner scanner) {
+    public void enterRoom(int choice, Player player) {
 
         //check the room number to prevent invalid indexes
         if (choice >= 1 && choice <= rooms.size()) {
 
             Room selectedRoom = rooms.get(choice - 1); // -1 coz array index starts from 0
 
-            selectedRoom.enterTheRoom(player, scanner); //Start the room challenge
+            selectedRoom.enterTheRoom(player); //Start the room challenge
         }
     }
 

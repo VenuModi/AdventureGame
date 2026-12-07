@@ -6,7 +6,7 @@ public interface Challenge {
     //The challenge should receive the player's object so that player can increase on decrease health during in the pupzzlechallenge.java and goblinChallenge.java
     
     
-     void startChallenge(Player player, Scanner scanner);
+     void startChallenge(Player player);
 
     //Now we want to know whether the challenge is completed or not with Yes or no
     // Inheriting class should remember whether the challenge is completed or not in the implementation

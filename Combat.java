@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class Combat implements Challenge {
 
     @Override
-    public void startChallenge(Player player, Scanner scanner) {
+    public void startChallenge(Player player) {
         goblinFight(player);
     }
 

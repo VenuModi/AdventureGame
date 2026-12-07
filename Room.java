@@ -29,7 +29,7 @@ public class Room {
     }
 
     //Once the player chooses the room, he needs to enter the room to take the challenge 
-    public void enterTheRoom(Player player, Scanner scanner) {
+    public void enterTheRoom(Player player) {
 
         //I am checking whether has already completed the room before allowing the player to enter
         if (this.isRoomCompleted) {
@@ -41,7 +41,7 @@ public class Room {
             System.out.println("Your challenge is : " + this.challengeDescription);
 
             //start the challenge
-            challenge.startChallenge(player, scanner);
+            challenge.startChallenge(player);
 
             //checking whether the challenge is completed 
             if (challenge.isChallengeCompleted()) {
