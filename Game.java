@@ -120,7 +120,7 @@ public class Game {
         //Option 0 returns the player to main menu
         if (choice != 0) {
 
-            roomManager.enterRoom(choice, player, scanner);
+            roomManager.enterRoom(choice, player);
         }
     }
 
