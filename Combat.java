@@ -57,6 +57,7 @@ public class Combat implements Challenge {
 
         System.out.println(tutorialString);
         System.out.println("you are fighting: " + '"' + opponent.name + '"');
+        player.showHp();
         System.out.println();
 
         while (true) {
